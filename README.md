@@ -25,7 +25,7 @@ Fitur utama yang tersedia:
 | --- | --- | --- |
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, React Router | Build cepat, responsif di mobile & desktop, type-safe, dan state management cart berbasis React Context + `localStorage` lebih ringan tanpa kompleksitas SSR hydration. |
 | **Backend** | Laravel 12 (PHP 8.2+) — REST API | Struktur MVC & FormRequest validation yang rapi, Eloquent ORM, serta dukungan transaksi atomik (`DB::transaction` + `lockForUpdate`) untuk menjaga konsistensi stok saat checkout. |
-| **Database** | SQLite (default lokal), kompatibel PostgreSQL/MySQL | Zero-config sehingga reviewer dapat langsung menjalankan migrasi & seeder tanpa setup server database tambahan; migration tetap menggunakan Schema Builder standar Laravel. |
+| **Database** | SQLite (default lokal) / Neon PostgreSQL (production Vercel) | Zero-config SQLite untuk kemudahan jalankan lokal, dan PostgreSQL terkelola (Neon) di Vercel agar data stok & order sinkron permanen antar-instance serverless. |
 
 ---
 
@@ -172,4 +172,3 @@ Jika stok tidak mencukupi, API mengembalikan status `422 Unprocessable Entity` d
 - **Belum ada integrasi payment gateway & ongkir**: Checkout langsung mencatat order dengan status `confirmed` sesuai ruang lingkup study case.
 - **Gambar produk berbasis URL/path**: Admin memasukkan URL gambar (belum menyediakan upload file multipart ke cloud/local storage).
 - **Belum ada server-side pagination**: Daftar produk dan order masih dimuat langsung untuk skala katalog kecil; untuk data besar perlu pagination dan caching.
-- **Database demo di Vercel menggunakan SQLite serverless (`/tmp/database.sqlite`)**: Perubahan data pada demo Vercel bersifat sementara saat *cold start*; untuk persistensi permanen di production tinggal mengarahkan variabel `DB_CONNECTION` ke PostgreSQL/MySQL terkelola.

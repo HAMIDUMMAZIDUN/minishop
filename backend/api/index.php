@@ -23,7 +23,7 @@ foreach ([
     }
 }
 
-// Bootstrap writable SQLite database from pre-seeded snapshot on cold start.
+// Fallback: bootstrap writable SQLite database if running in sqlite mode.
 $dbConnection = getenv('DB_CONNECTION') ?: ($_ENV['DB_CONNECTION'] ?? 'sqlite');
 $dbDatabase = getenv('DB_DATABASE') ?: ($_ENV['DB_DATABASE'] ?? '/tmp/database.sqlite');
 if ($dbConnection === 'sqlite' && str_starts_with($dbDatabase, '/tmp/')) {
