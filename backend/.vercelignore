@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+/.env
+/.env.local
+/.env.example
+/database/database.sqlite
+/storage/logs/*
+/tests
+/.phpunit.result.cache
+/package.json
+/package-lock.json
+/vite.config.js
